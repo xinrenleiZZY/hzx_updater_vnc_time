@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  hzx-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hzx-app
+    restart: unless-stopped
+    ports:
+      # 应用端口（可根据需要调整协议和用途）
+      - "6666:6666"
+    environment:
+      - TZ=Asia/Shanghai
+      - DISPLAY=:99
+    volumes:
+      # 持久化日志到宿主机
+      - ./logs:/app/logs
+      # 持久化配置文件（如 settings.json）
+      - ./config:/app/config
+      # 可挂载宿主机上的 cron_tasks.py 或自定义脚本
+      - ./cron_tasks.py:/app/cron_tasks.py
+      # 可挂载自定义 crontab
+      - ./crontab:/etc/cron.d/app-cron
+      # 可选：日志输出到宿主机
+      - ./cron.log:/var/log/cron.log
+    # 如果需要在宿主机上看到 GUI，可取消下面注释（需要 X11 服务端）
+    # network_mode: host
+    # 资源限制（可选）
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 1g
+    #     reservations:
+    #       memory: 256m

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cb9983a119f6",
+    "name": "新定时任务",
+    "enabled": true,
+    "schedule_type": "interval",
+    "interval_seconds": 120,
+    "cron_expr": "0 9 * * *",
+    "webhook_url": "",
+    "secret": "",
+    "send_type": "api",
+    "bot_id": "28e44b4e",
+    "chat_id": "6d17e777",
+    "chat_type": "chat",
+    "message": "应用测试，定时任务提醒，运行XX定时任务",
+    "at_user_ids": [
+      "ou_76619b375ed061a3cc8ff3c39387c28f"
+    ],
+    "at_user_names": [],
+    "at_all": false,
+    "created_at": "2026-06-26 16:35:21",
+    "stats": {
+      "total_runs": 3,
+      "success_count": 3,
+      "fail_count": 0,
+      "last_run_time": "2026-06-26 16:42:48",
+      "last_duration": 1.43,
+      "last_status": "success",
+      "last_error": ""
+    }
+  }
+]
